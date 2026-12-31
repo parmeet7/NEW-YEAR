@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Azam ♡ A tiny New Year surprise</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+:root{--bg:#fff4f6;--paper:#fffdfb;--pink:#f7a9bd;--pink2:#ffd6df;--lav:#dcd3ff;--lilac:#a99adf;--butter:#ffe9a9;--mint:#cdeee2;--ink:#66516c;--muted:#9a849d;--shadow:0 18px 55px #bd8ca51c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Nunito,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+#decor{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(1px);opacity:.65;animation:float 9s ease-in-out infinite}
+.blob.a{width:280px;height:280px;background:#fbd7e1;left:-100px;top:-100px}
+.blob.b{width:330px;height:330px;background:#e3dcff;right:-130px;bottom:-150px;animation-delay:-3s}
+.blob.c{width:130px;height:130px;background:#fff0bd;right:13%;top:10%;animation-delay:-5s}
+@keyframes float{50%{transform:translate(18px,-20px) scale(1.06)}}
+.spark{position:absolute;color:#e8a5b8;font-size:18px;animation:twinkle 2.8s infinite alternate}
+@keyframes twinkle{to{opacity:.25;transform:scale(.7) rotate(20deg)}}
+.app{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:22px}
+.shell{width:min(790px,100%);height:min(690px,calc(100vh - 44px));min-height:560px;position:relative;display:flex;flex-direction:column;background:#fffdfbdc;border:2px solid #fff;border-radius:34px;box-shadow:var(--shadow);backdrop-filter:blur(14px);overflow:hidden}
+.topbar{height:62px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px dashed #efdce3;color:#a58a9d;font-size:12px;font-weight:800;letter-spacing:.08em}
+.brand{display:flex;align-items:center;gap:8px}.brand .heart{color:#ee9eb4;font-size:19px}
+.dots{display:flex;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:#eadde5}.dot.active{width:20px;border-radius:10px;background:#edaabd;transition:width .3s}
+.pages{position:relative;flex:1;min-height:0}
+.page{position:absolute;inset:0;padding:32px 46px 25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transform:translateX(35px) scale(.98);transition:opacity .42s ease,transform .48s cubic-bezier(.2,.75,.2,1),visibility .42s;overflow-y:auto}
+.page.active{opacity:1;visibility:visible;transform:translateX(0) scale(1);z-index:2}
+.page.exit-left{transform:translateX(-35px) scale(.98)}
+.kicker{font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#c58ba1;margin-bottom:13px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(43px,7vw,68px);line-height:1.08;letter-spacing:-.04em;margin-bottom:14px;color:#735b78;font-weight:900}
+h1 em{font-family:Pacifico,cursive;font-style:normal;font-weight:400;color:#e99bb2;letter-spacing:0}
+h2{font-size:clamp(30px,5vw,43px);line-height:1.13;color:#795f80;margin-bottom:13px;font-weight:900;letter-spacing:-.03em}
+h3{font-size:20px;color:#846b87;margin-bottom:7px}
+p{font-size:15px;line-height:1.75;color:#927e96;max-width:540px;margin-bottom:15px}
+.subtitle{max-width:480px}
+.sticker{display:inline-grid;place-items:center;width:74px;height:74px;border-radius:25px;background:#fff0f3;box-shadow:0 8px 22px #d8a5b522;font-size:38px;transform:rotate(-7deg);margin-bottom:19px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(5deg)}}
+.btn{border:0;border-radius:17px;padding:13px 22px;background:#f4b2c4;color:#fff;font-weight:900;box-shadow:0 7px 0 #df9bad,0 12px 20px #dba2b52b;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 0 #df9bad,0 15px 24px #dba2b544}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #df9bad}
+.btn.secondary{background:#e5defb;box-shadow:0 7px 0 #c9bfea,0 12px 20px #b9a9e52b;color:#7b6b9e}
+.btn.soft{background:#fff0f3;color:#bd8297;box-shadow:0 6px 0 #f0d4dd}
+.actions{display:flex;gap:13px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.tiny{font-size:11px;color:#b39eaf;margin-top:13px}
+.no-btn{position:relative;background:#eee9f8!important;color:#978ab0!important;box-shadow:0 6px 0 #d9d2eb!important}
+.no-btn.runaway{transition:transform .18s ease}
+.hint{font-size:11px;color:#b49dac;margin-top:10px}
+.hover-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.pop{position:absolute;left:50%;bottom:calc(100% + 11px);transform:translate(-50%,8px) scale(.85);width:max-content;max-width:210px;padding:9px 13px;border-radius:14px;background:#fff;color:#977184;font-size:11px;font-weight:800;box-shadow:0 8px 24px #a9829626;opacity:0;visibility:hidden;transition:.22s;z-index:5;pointer-events:none}
+.pop:after{content:'';position:absolute;top:100%;left:50%;border:6px solid transparent;border-top-color:white}
+.hover-wrap:hover .pop,.hover-wrap:focus-within .pop{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.envelope{width:230px;height:150px;position:relative;margin:24px auto 10px;cursor:pointer;filter:drop-shadow(0 12px 15px #b9889a25);transition:transform .25s}
+.envelope:hover{transform:translateY(-5px) rotate(-2deg)}
+.env{position:absolute;inset:0;background:#f5b5c7;border-radius:12px;overflow:hidden}
+.env:before{content:'';position:absolute;inset:0;background:linear-gradient(140deg,transparent 49%,#ffdce4 50%) left/50% 100% no-repeat,linear-gradient(220deg,transparent 49%,#fbd0db 50%) right/50% 100% no-repeat}
+.flap{position:absolute;top:0;left:0;width:0;height:0;border-left:115px solid transparent;border-right:115px solid transparent;border-top:88px solid #ffd5df;transform-origin:top;transition:transform .6s;z-index:3}
+.letter{position:absolute;left:12px;right:12px;bottom:7px;height:115px;background:#fffaf5;border-radius:8px;z-index:2;display:grid;place-items:center;color:#c27e98;font-family:Pacifico,cursive;font-size:18px;transition:transform .6s}
+.seal{position:absolute;z-index:4;top:60px;left:calc(50% - 16px);width:32px;height:32px;border-radius:50%;background:#d77f9b;color:white;display:grid;place-items:center}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}.envelope.open .letter{transform:translateY(-83px)}
+.note{background:#fff8f4;border:1px solid #f7e4e7;border-radius:20px;padding:20px 24px;max-width:480px;box-shadow:0 10px 25px #cba9b51c;animation:popin .4s both}
+.note p{font-family:Quicksand,sans-serif;color:#886f84;margin:0;font-weight:600}
+@keyframes popin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;width:100%;max-width:620px;margin:16px auto 0}
+.card{position:relative;text-align:left;padding:18px 17px;border-radius:21px;min-height:145px;background:#fff4f5;border:1px solid #f7e2e7;transition:transform .25s,box-shadow .25s;cursor:default}
+.card:nth-child(2){background:#f4f1ff;border-color:#e8e0ff}.card:nth-child(3){background:#fff8e7;border-color:#f8ebc6}.card:nth-child(4){background:#eff9f4;border-color:#dff1e8}
+.card:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 14px 25px #b68fa522}
+.card .icon{font-size:25px;margin-bottom:7px;display:inline-block;transition:transform .25s}.card:hover .icon{transform:scale(1.2) rotate(9deg)}
+.card h3{font-size:16px;margin:0 0 5px}.card p{font-size:12px;line-height:1.55;margin:0;color:#927f96}
+.card .peek{position:absolute;right:12px;top:10px;font-size:10px;color:#bd9cac;opacity:0;transform:translateY(5px);transition:.2s}.card:hover .peek{opacity:1;transform:none}
+.trip{width:min(500px,100%);padding:24px;border-radius:25px;background:linear-gradient(135deg,#fff1d9,#ffe8ee);border:1px solid white;box-shadow:var(--shadow);position:relative;overflow:hidden;margin:10px auto}
+.trip .mountain{font-size:62px;line-height:1.2}.trip h3{font-size:22px}.trip p{font-size:13px;color:#977b89;margin:0 auto}
+.trip .tiny-tag{display:inline-block;padding:6px 12px;background:#ffffffa8;border-radius:30px;font-size:10px;font-weight:900;letter-spacing:.1em;color:#c18d9a;margin-bottom:10px}
+.photo{width:200px;height:200px;border-radius:42px;margin:5px auto 15px;background:linear-gradient(135deg,#ffe0e8,#e7e0ff);border:6px solid white;box-shadow:0 12px 30px #c49aaf35;display:grid;place-items:center;font-size:62px;overflow:hidden;transform:rotate(-4deg)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.upload{display:inline-block;padding:9px 14px;background:#f3efff;color:#8c7cb3;border-radius:13px;font-size:11px;font-weight:900;cursor:pointer}
+#photoInput{display:none}
+.signature{font-family:Pacifico,cursive;color:#db91a9;font-size:21px;margin-top:12px}
+.footerbar{height:67px;flex-shrink:0;border-top:1px dashed #efdce3;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.nav{display:flex;gap:9px}.nav .btn{padding:9px 16px;font-size:12px;border-radius:13px}
+.nav .btn:disabled{opacity:.35;cursor:default;transform:none}
+.page-count{font-size:11px;font-weight:900;color:#b49eae}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,15px);background:#fff;color:#987489;border-radius:30px;padding:10px 16px;font-size:12px;font-weight:800;box-shadow:0 10px 30px #a982962b;opacity:0;transition:.25s;z-index:10;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-20px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@media(max-width:620px){.app{padding:10px}.shell{height:calc(100vh - 20px);min-height:540px;border-radius:25px}.topbar{height:52px;padding:0 17px}.footerbar{height:58px;padding:0 16px}.page{padding:24px 19px 18px}.cards{gap:9px}.card{padding:14px 12px;min-height:150px}.card h3{font-size:14px}.card p{font-size:11px}.photo{width:125px;height:125px}.btn{padding:12px 17px}}
+@media(max-height:650px){.shell{min-height:0;height:calc(100vh - 24px)}.page{padding-top:17px;padding-bottom:12px}.sticker{width:55px;height:55px;font-size:28px;margin-bottom:10px}.cards{margin-top:8px}.card{min-height:120px;padding:12px}.envelope{margin:12px auto 4px}.trip{padding:16px}.trip .mountain{font-size:45px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="decor"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<div class="app"><div class="shell">
+ <header class="topbar"><div class="brand"><span class="heart">♥</span> A LITTLE SURPRISE</div><div class="dots" id="dots"></div><div>✿</div></header>
+ <div class="pages">
+  <section class="page active" data-page="0">
+   <div class="sticker">🎀</div><div class="kicker">a tiny internet gift</div>
+   <h1>Happy New Year,<br><em>Azam!</em></h1>
+   <p class="subtitle">I made a little something for you. It's small, it's sweet, and it comes with absolutely no terms and conditions. (Probably.)</p>
+   <h2 style="font-size:25px;margin:10px 0 5px">Wanna go in? 🥹</h2>
+   <div class="actions">
+    <button class="btn" id="yes">YES, LET'S GO! ♡</button>
+    <div class="hover-wrap"><span class="pop">you really thought I'd let you leave? 😭</span><button class="btn no-btn" id="no">No, thanks 🙄</button></div>
+   </div>
+   <div class="tiny">psst... don't you dare press no. i'm warning you 👀</div>
+  </section>
+  <section class="page" data-page="1">
+   <div class="sticker">💌</div><div class="kicker">well, look who said yes</div>
+   <h2>A little note for you</h2>
+   <p>We met only recently, so I won't act like I know your whole life story. But you've been genuinely kind, and that left a lovely little impression.</p>
+   <p>So here's a tiny envelope with a few wishes tucked inside. Tap it! (It's not a bill, promise.)</p>
+   <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open envelope"><div class="env"></div><div class="letter">open me, silly ♡</div><div class="flap"></div><div class="seal">♥</div></div>
+   <div class="hint" id="envHint">tap the envelope to open your note</div>
+   <div class="note" id="note" hidden><p>Dear Azam,<br><br>Sometimes a new year brings big plans, and sometimes it brings unexpected people who make an ordinary day a little nicer. I'm glad our paths crossed. I hope the year ahead is ridiculously good to you. ♡</p></div>
+  </section>
+  <section class="page" data-page="2">
+   <div class="sticker">🌷</div><div class="kicker">a few things i wish for you</div>
+   <h2>May this be <em style="font-family:Pacifico;color:#e99bb2">your</em> year!</h2>
+   <p>Hover over the little wishes... they might have something extra to say. ♡</p>
+   <div class="cards">
+    <article class="card"><span class="peek">psst, hover!</span><div class="icon">🏋️‍♂️</div><h3>Big gym dreams</h3><p>I hope your gym dream becomes real and grows into something amazing. I hope you get to say, “I actually did that.”</p></article>
+    <article class="card"><span class="peek">one more thing!</span><div class="icon">🚀</div><h3>More big wins</h3><p>Not just a gym! May you build more businesses, chase every idea, and become sooo, sooo successful.</p></article>
+    <article class="card"><span class="peek">you deserve it ♡</span><div class="icon">☀️</div><h3>Happy days</h3><p>May success come with peace, good health, genuine people, lots of laughter and a life you love.</p></article>
+    <article class="card"><span class="peek">manifesting ✨</span><div class="icon">🍀</div><h3>All the good things</h3><p>May the right doors open, setbacks become lessons, and life be as kind to you as you've been to others.</p></article>
+   </div>
+  </section>
+  <section class="page" data-page="3">
+   <div class="sticker">🏍️</div><div class="kicker">a very important announcement</div>
+   <h2>The Ladakh plan! 🏔️</h2>
+   <div class="trip"><div class="tiny-tag">2027 adventure wishlist</div><div class="mountain">🏔️☁️🏍️</div><h3>May that bike trip actually happen!</h3><p>I hope your Ladakh plan works out perfectly — the mountains, the roads, the views, the whole adventure. And umm... if there's an extra spot, I would not mind joining. Hahahaha. Just putting it out into the universe. 😭</p></div>
+   <p>Manifesting safe roads, pretty sunsets, a full tank and ZERO “bro, the bike broke down” moments.</p>
+   <div class="hover-wrap"><span class="pop">i'm very serious about that extra spot btw 👀</span><span style="font-size:12px;color:#b58da1;font-weight:800;cursor:help">P.S. hover here for a tiny confession ↗</span></div>
+  </section>
+  <section class="page" data-page="4">
+   <div class="sticker">🫶</div><div class="kicker">one last little wish</div>
+   <h2>Maybe we'll meet someday?</h2>
+   <p>I hope we get to meet in real life, have a proper conversation, laugh at silly things, and turn this online hello into a real-life one.</p>
+   <p>Until then, I hope this tiny surprise made you smile. And now... one last reveal. 👀</p>
+   <button class="btn" id="reveal">REVEAL THE MYSTERY PERSON 🙈</button>
+   <div class="note" id="final" hidden style="margin-top:16px">
+    <div class="photo" id="photo">
+    <img src="./WhatsApp Image 2026-12-31 at 8.49.37 PM.jpeg" alt="My goofy photo">
+</div>
+    <label class="upload" for="photoInput">📸 HEHEHE</label><input id="photoInput" type="file" accept="">
+    <h2 style="font-size:28px;margin:16px 0 7px">Happy New Year, Azam! </h2>
+    <p style="font-size:13px;margin:0 auto">Wishing you a year full of happiness, success, adventures and little moments that make life wonderful.</p>
+    <div class="signature">from your online friend ♡</div>
+    <p style="font-size:10px;margin:9px auto 0">P.S. yes, I really made you a whole website. you're welcome. hehe.</p>
+   </div>
+  </section>
+ </div>
+ <footer class="footerbar"><button class="btn soft" id="back" disabled>← BACK</button><div class="page-count" id="count">01 / 05</div><button class="btn secondary" id="next">NEXT →</button></footer>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const pages=[...document.querySelectorAll('.page')],dots=document.getElementById('dots');let current=0;
+pages.forEach((_,i)=>{const d=document.createElement('span');d.className='dot'+(i===0?' active':'');dots.appendChild(d)});
+function go(n){if(n<0||n>=pages.length)return;const old=current;pages[old].classList.remove('active');pages[old].classList.toggle('exit-left',n>old);current=n;pages[current].classList.remove('exit-left');pages[current].classList.add('active');[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===current));document.getElementById('back').disabled=current===0;document.getElementById('next').textContent=current===pages.length-1?'START OVER ↺':'NEXT →';document.getElementById('count').textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');if(current===2)toastMsg('tiny wishes, BIG dreams 🌷');}
+document.getElementById('back').onclick=()=>go(current-1);document.getElementById('next').onclick=()=>go(current===pages.length-1?0:current+1);
+document.getElementById('yes').onclick=()=>{go(1);confetti(32);toastMsg('excellent choice, Azam! 🎀')};
+const no=document.getElementById('no');let tries=0;function dodge(e){if(e)e.preventDefault();tries++;const x=(Math.random()-.5)*Math.min(220,innerWidth*.55),y=(Math.random()-.5)*100;no.style.transform=`translate(${x}px,${y}px) rotate(${(Math.random()-.5)*20}deg)`;toastMsg(['nope, try again 😌','the button has other plans','the universe says YES','hehe, almost got me'][tries%4]);}
+no.addEventListener('mouseenter',dodge);no.addEventListener('touchstart',dodge,{passive:false});no.addEventListener('click',dodge);
+const envelope=document.getElementById('envelope');function openLetter(){if(envelope.classList.contains('open'))return;envelope.classList.add('open');setTimeout(()=>{document.getElementById('note').hidden=false;document.getElementById('envHint').textContent='a little note, just for you ♡';},430);confetti(18)}
+envelope.onclick=openLetter;envelope.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}};
+document.getElementById('reveal').onclick=()=>{document.getElementById('final').hidden=false;document.getElementById('reveal').hidden=true;confetti(55)};
+document.getElementById('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=document.createElement('img');img.src=URL.createObjectURL(f);img.alt='Goofy photo';const box=document.getElementById('photo');box.innerHTML='';box.appendChild(img);toastMsg('photo added! iconic behaviour 📸')};
+function toastMsg(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove('show'),1700)}
+function confetti(n){const chars=['♡','✦','✿','✧','★'];for(let i=0;i<n;i++){const el=document.createElement('span');el.className='confetti';el.textContent=chars[Math.floor(Math.random()*chars.length)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(12+Math.random()*18)+'px';el.style.color=['#f1a9bd','#b9a9e8','#f3d88d','#a9d9c7'][Math.floor(Math.random()*4)];el.style.animationDuration=(2+Math.random()*2.5)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),5000)}}
+for(let i=0;i<22;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','♡','✧'][i%3];s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';document.getElementById('decor').appendChild(s)}
+</script>
+</body></html>
